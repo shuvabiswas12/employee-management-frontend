@@ -24,6 +24,7 @@ export class EmployeeForm {
     dateOfBirth: ''
   };
   isEdit: boolean = false;
+  submitted: boolean = false;
 
   constructor(
     private employeeService: EmployeeService,
@@ -48,6 +49,11 @@ export class EmployeeForm {
   }
 
   onSubmit() {
+    this.submitted = true;
+    if (!this.employee.name?.trim() || !this.employee.email?.trim()) {
+      return;
+    }
+
     if (this.isEdit && this.employee.id) {
       this.employeeService.updateEmployee(this.employee.id, this.employee).subscribe(() => {
         alert('Employee updated!');

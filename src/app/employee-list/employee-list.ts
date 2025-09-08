@@ -87,10 +87,10 @@ export class EmployeeList {
 
   async onGenerateCV(emp: Employee) {
     const doc = new jsPDF();
-    const logoUrl = '/public/logo.png';
+    const logoUrl = '/logo.png';
     const logoImg = await this.getImageBase64(logoUrl);
     if (logoImg) {
-      doc.addImage(logoImg, 'PNG', 80, 10, 50, 20);
+      doc.addImage(logoImg, 'PNG', 13, 10, 30, 30);
     }
     doc.setFontSize(18);
     doc.text('Curriculum Vitae', 105, 40, { align: 'center' });
