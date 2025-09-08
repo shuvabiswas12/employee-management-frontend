@@ -1,0 +1,11 @@
+<div class="container mt-4">
+    <h2>{{ isEdit ? 'Edit' : 'Add' }} Department</h2>
+    <form (ngSubmit)="onSubmit()" #deptForm="ngForm">
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" class="form-control" [(ngModel)]="department.name" name="name" required>
+        </div>
+        <button class="btn btn-success" type="submit">{{ isEdit ? 'Update' : 'Add' }}</button>
+        <button class="btn btn-secondary ms-2" type="button" (click)="onCancel()">Cancel</button>
+    </form>
+</div>

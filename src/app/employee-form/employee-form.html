@@ -1,0 +1,39 @@
+<div class="container mt-4">
+    <h2>{{ employee.id ? 'Edit' : 'Add' }} Employee</h2>
+    <form (ngSubmit)="onSubmit()" #empForm="ngForm">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label>Name</label>
+                <input type="text" class="form-control" [(ngModel)]="employee.name" name="name" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Destination</label>
+                <input type="text" class="form-control" [(ngModel)]="employee.destination" name="destination" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Department</label>
+                <select class="form-control" [(ngModel)]="employee.departmentId" name="departmentId" required>
+                    <option *ngFor="let dept of departments" [value]="dept.id">{{ dept.name }}</option>
+                </select>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control" [(ngModel)]="employee.email" name="email" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Phone</label>
+                <input type="text" class="form-control" [(ngModel)]="employee.phoneNumber" name="phoneNumber" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Address</label>
+                <input type="text" class="form-control" [(ngModel)]="employee.address" name="address" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label>Date of Birth</label>
+                <input type="date" class="form-control" [(ngModel)]="employee.dateOfBirth" name="dateOfBirth" required>
+            </div>
+        </div>
+        <button class="btn btn-success" type="submit">{{ employee.id ? 'Update' : 'Add' }}</button>
+        <button class="btn btn-secondary ms-2" type="button" (click)="onCancel()">Cancel</button>
+    </form>
+</div>

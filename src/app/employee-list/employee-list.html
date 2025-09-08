@@ -1,0 +1,35 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Employee List</h2>
+        <input type="text" class="form-control w-25" placeholder="Search by Employee Name" [(ngModel)]="searchTerm">
+        <button class="btn btn-primary" (click)="onAdd()">Add Employee</button>
+    </div>
+    <table class="table table-striped table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th (click)="sortBy('name')">Name</th>
+                <th (click)="sortBy('destination')">Destination</th>
+                <th>Department</th>
+                <th (click)="sortBy('email')">Email</th>
+                <th (click)="sortBy('phoneNumber')">Phone</th>
+                <th (click)="sortBy('dateOfBirth')">Date of Birth</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let emp of filteredEmployees()">
+                <td>{{ emp.name }}</td>
+                <td>{{ emp.destination }}</td>
+                <td>{{ getDepartmentName(emp.departmentId) }}</td>
+                <td>{{ emp.email }}</td>
+                <td>{{ emp.phoneNumber }}</td>
+                <td>{{ emp.dateOfBirth }}</td>
+                <td>
+                    <button class="btn btn-sm btn-info me-1" (click)="onEdit(emp)">Edit</button>
+                    <button class="btn btn-sm btn-danger me-1" (click)="onDelete(emp)">Delete</button>
+                    <button class="btn btn-sm btn-secondary" (click)="onGenerateCV(emp)">Generate CV</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
